@@ -1,6 +1,29 @@
-<mvc:View controllerName="mdc.controller.Report"
+<mvc:View
+    xmlns:mdc="sap.ui.mdc"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    controllerName="mdc.controller.Report"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <mdc:Table
+            id="productTable"
+            header="Products"
+            p13nMode="Column,Sort,Group"
+            type="ResponsiveTable"
+            threshold="20"
+            showRowCount="true"
+            useColumnLabelsAsTooltips="true"
+            delegate="{
+                name: 'mdc/mdc/MdcTableDelegate'
+            }"
+        >
+            <mdc:columns>
+                <core:Fragment fragmentName="module:mdc/mdc/ProductInitColsFragment" />
+            </mdc:columns>
+        </mdc:Table>
     </Page>
 </mvc:View>
