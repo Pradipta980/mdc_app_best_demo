@@ -1,11 +1,10 @@
 // TS fragments are not supported in UI5 due to transpilation issue hence JS 
 sap.ui.define(
     [
-        "sap/ui/mdc/table/Column",
         "./PropertyInfo",
         "./MdcUtil"
     ],
-    function (MdcColumn, PropertyInfo, MdcUtil) {
+    function (PropertyInfo, MdcUtil) {
         "use strict";
         return {
             createContent: function () {
@@ -21,7 +20,7 @@ sap.ui.define(
 
                 const initialColumns = [];
                 for (const key of initialColumnsKeys) {
-                    const propertyInfo = PropertyInfo.find((info) => info.key === key);
+                    const propertyInfo = PropertyInfo.ProductPropertyInfosAll.find((info) => info.key === key);
                     if (!propertyInfo) {
                         console.warn(`Column key - "${key}" is not present in metadata, skipping column generation`);
                         continue;
