@@ -6,7 +6,7 @@ import Controller from "sap/ui/core/mvc/Controller";
 export default class Report extends Controller {
 
     /*eslint-disable @typescript-eslint/no-empty-function*/
-    public onInit(): void {
+    public override onInit(): void {
 
     }
 }

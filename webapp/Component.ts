@@ -13,7 +13,7 @@ export default class Component extends BaseComponent {
         ]
 	};
 
-	public init() : void {
+	public override init() : void {
 		// call the base component's init function
 		super.init();
 
