@@ -1,4 +1,4 @@
-import {  createKeyLabelPath, TablePropertyInfoAll } from "./MdcUtil";
+import { createKeyLabelPath, TablePropertyInfoAll } from "./MdcUtil";
 
 
 export const ProductPropertyInfosAll: TablePropertyInfoAll[] = [
@@ -15,13 +15,13 @@ export const ProductPropertyInfosAll: TablePropertyInfoAll[] = [
     {
         ...createKeyLabelPath("SupplierID"),
         dataType: "sap.ui.model.odata.type.Int32",
-		groupable: true,
+        groupable: true,
         importance: "Medium"
     },
     {
         ...createKeyLabelPath("CategoryID"),
         dataType: "sap.ui.model.odata.type.Int32",
-		groupable: true,
+        groupable: true,
         importance: "High"
     },
     {
@@ -52,6 +52,6 @@ export const ProductPropertyInfosAll: TablePropertyInfoAll[] = [
     {
         ...createKeyLabelPath("Discontinued"),
         dataType: "sap.ui.model.odata.type.Boolean",
-		groupable: true, importance: "High"
+        groupable: true, importance: "High", maxConditions: 1
     }
 ];

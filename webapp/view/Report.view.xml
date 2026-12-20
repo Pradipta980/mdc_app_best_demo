@@ -1,4 +1,6 @@
 <mvc:View
+    xmlns:variants="sap.ui.fl.variants"
+    xmlns:f="sap.f"
     xmlns:table="sap.ui.mdc.table"
     xmlns:mdc="sap.ui.mdc"
     xmlns:mvc="sap.ui.core.mvc"
@@ -6,35 +8,59 @@
     xmlns="sap.m"
     controllerName="mdc.controller.Report"
 >
-    <Page
-        id="page"
-        title="{i18n>title}"
-    >
-        <mdc:Table
-            id="productTable"
-            header="Products"
-            p13nMode="Column,Sort,Group"
-            threshold="20"
-            enableExport="true"
-            enableAutoColumnWidth="true"
-            showRowCount="true"
-            useColumnLabelsAsTooltips="true"
-            delegate="{
-                name: 'mdc/mdc/MdcTableDelegate'
-            }"
-        >
-            <mdc:type>
-                <table:ResponsiveTableType id="productTableTypeSetting"
-                    growingMode="Scroll"
-                    showDetailsButton="true"
-                    detailsButtonSetting="Medium,Low"
-                />
-            </mdc:type>
-            <mdc:columns>
-                <core:Fragment
-                    fragmentName="module:mdc/mdc/ProductInitColsFragment"
-                />
-            </mdc:columns>
-        </mdc:Table>
-    </Page>
+    <f:DynamicPage id="page">
+        <f:title>
+            <f:DynamicPageTitle id="_IDGenDynamicPageTitle1">
+                <f:heading>
+                    <variants:VariantManagement
+                        id="variants"
+                        for="productFilterbar,productTable"
+                    />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader id="_IDGenDynamicPageHeader">
+                <mdc:FilterBar
+                    id="productFilterbar"
+                    p13nMode="Item,Value"
+                    delegate="{name: 'mdc/mdc/MdcFilterBarDelegate'}"
+                >
+                    <mdc:filterItems>
+                        <core:Fragment
+                            fragmentName="module:mdc/mdc/ProductInitSelctionFieldFragment"
+                        />
+                    </mdc:filterItems>
+                </mdc:FilterBar>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <mdc:Table
+                id="productTable"
+                header="Products"
+                p13nMode="Column,Sort,Group"
+                threshold="20"
+                enableExport="true"
+                enableAutoColumnWidth="true"
+                showRowCount="true"
+                useColumnLabelsAsTooltips="true"
+                filter="productFilterbar"
+                delegate="{ name: 'mdc/mdc/MdcTableDelegate' }"
+            >
+                <mdc:type>
+                    <table:ResponsiveTableType
+                        id="productTableTypeSetting"
+                        growingMode="Scroll"
+                        showDetailsButton="true"
+                        detailsButtonSetting="Medium,Low"
+                    />
+                </mdc:type>
+                <mdc:columns>
+                    <core:Fragment
+                        fragmentName="module:mdc/mdc/ProductInitColsFragment"
+                    />
+                </mdc:columns>
+            </mdc:Table>
+        </f:content>
+    </f:DynamicPage>
 </mvc:View>

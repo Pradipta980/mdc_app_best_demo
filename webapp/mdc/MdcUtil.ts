@@ -8,6 +8,12 @@ import ODataString from "sap/ui/model/odata/type/String";
 import ODataInt, { IntTypeFormatOptions as ODataIntTypeFormatOptions } from "sap/ui/model/odata/type/Int";
 import ODataDecimal, { DecimalTypeFormatOptions as ODataDecimalTypeFormatOptions } from "sap/ui/model/odata/type/Decimal";
 import ODataBoolean from "sap/ui/model/odata/type/Boolean";
+import MdcFilterField from "sap/ui/mdc/FilterField";
+import ConditionsType from "sap/ui/mdc/field/ConditionsType";
+import Select from "sap/m/Select";
+import Item from "sap/ui/core/Item";
+import ComboBox from "sap/m/ComboBox";
+import ValidateException from "sap/ui/model/ValidateException";
 export type AdditionalTablePropertyInfo = {
     importance?: Priority | keyof typeof Priority;
 };
@@ -32,6 +38,7 @@ export type NarrowDatatype =
 ;
 
 export type TablePropertyInfoAll = TablePropertyInfo & NarrowDatatype & AdditionalTablePropertyInfo;
+export type FilterBarPropertyInfoAll = FilterBarPropertyInfo & NarrowDatatype & AdditionalTablePropertyInfo;
 
 export const createKeyLabelPath = <K extends string>(key: K) => {
     return {

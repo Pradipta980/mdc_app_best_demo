@@ -41,7 +41,8 @@
             "desktop": true,
             "tablet": true,
             "phone": true
-        }
+        },
+        "fullWidth": true
     },
     "sap.ui5": {
         "flexEnabled": true,
@@ -57,7 +58,8 @@
         "contentDensities": {
             "compact": true,
             "cozy": true
-        },
+        },        
+		"handleValidation": true,
         "models": {
             "i18n": {
                 "type": "sap.ui.model.resource.ResourceModel",

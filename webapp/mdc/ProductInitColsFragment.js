@@ -8,7 +8,7 @@ sap.ui.define(
         "use strict";
         return {
             createContent: function () {
-                const initialColumnsKeys = [
+                const aInitialColumnsKeys = [
                     "ProductID",
                     "ProductName",
                     "SupplierID",
@@ -18,18 +18,18 @@ sap.ui.define(
                     "UnitsInStock"
                 ];
 
-                const initialColumns = [];
-                for (const key of initialColumnsKeys) {
-                    const propertyInfo = PropertyInfo.ProductPropertyInfosAll.find((info) => info.key === key);
+                const aInitialColumns = [];
+                for (const sKey of aInitialColumnsKeys) {
+                    const propertyInfo = PropertyInfo.ProductPropertyInfosAll.find((info) => info.key === sKey);
                     if (!propertyInfo) {
-                        console.warn(`Column key - "${key}" is not present in metadata, skipping column generation`);
+                        console.warn(`Column key - "${sKey}" is not present in metadata, skipping column generation`);
                         continue;
                     }
 
-                    initialColumns.push(MdcUtil.createMdcColumn(`${this?.getId() ?? ""}--${key}Column`, propertyInfo));
+                    aInitialColumns.push(MdcUtil.createMdcColumn(`${this?.getId() ?? ""}--${sKey}Column`, propertyInfo));
                 }
 
-                return initialColumns;
+                return aInitialColumns;
             }
         };
     }
