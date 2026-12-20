@@ -1,12 +1,7 @@
-import { PropertyInfo as TablePropertyInfo } from "sap/ui/mdc/Table";
-import { createKeyLabelPath } from "./MdcUtil";
+import {  createKeyLabelPath, TablePropertyInfoAll } from "./MdcUtil";
 
-export type AdditionalPropertyInfo = {
-    importance?: "High" | "Medium" | "Low";
-};
-export type ProductPropertyInfoAll = TablePropertyInfo & AdditionalPropertyInfo;
 
-export const ProductPropertyInfosAll: ProductPropertyInfoAll[] = [
+export const ProductPropertyInfosAll: TablePropertyInfoAll[] = [
     {
         ...createKeyLabelPath("ProductID"),
         dataType: "sap.ui.model.odata.type.Int32",
@@ -60,8 +55,3 @@ export const ProductPropertyInfosAll: ProductPropertyInfoAll[] = [
 		groupable: true, importance: "High"
     }
 ];
-
-export const ProductPropertyInfos = ProductPropertyInfosAll.map((propertyInfo) => {
-    const { importance, ...tablePropertyInfo } = propertyInfo;
-    return tablePropertyInfo;
-});

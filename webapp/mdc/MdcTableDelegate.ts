@@ -1,13 +1,16 @@
 import MdcTable from "sap/ui/mdc/Table";
 import TableDelegate from "sap/ui/mdc/TableDelegate";
-import {ProductPropertyInfos, ProductPropertyInfosAll} from "./PropertyInfo";
-import { createMdcColumn } from "./MdcUtil";
+import { ProductPropertyInfosAll } from "./PropertyInfo";
+import { createMdcColumn, extractTablePropertyInfo } from "./MdcUtil";
 import { AggregationBindingInfo } from "sap/ui/base/ManagedObject";
 
 const MdcTableDelegate = Object.assign({}, TableDelegate);
 
 MdcTableDelegate.fetchProperties = async () => {
-    return Promise.resolve(ProductPropertyInfos);
+    return Promise.resolve(ProductPropertyInfosAll.map((propertyInfo) => { 
+        // only take the  TablePropertyInfo so MDC validation does not complain about the additional properties
+        return extractTablePropertyInfo(propertyInfo);
+    }));
 };
 
 MdcTableDelegate.addItem = async (table: MdcTable, propertyKey: string) => {
