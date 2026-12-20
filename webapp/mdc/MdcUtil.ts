@@ -1,15 +1,37 @@
-import { PropertyInfo } from "sap/ui/mdc/util/PropertyHelper";
 import MdcColumn from "sap/ui/mdc/table/Column";
 import Text from "sap/m/Text";
 import MdcResponsiveColumnSettings from "sap/ui/mdc/table/ResponsiveColumnSettings";
 import { PropertyInfo as TablePropertyInfo } from "sap/ui/mdc/Table";
 import { PropertyInfo as FilterBarPropertyInfo } from "sap/ui/mdc/FilterBar";
-
+import { Priority } from "sap/ui/core/library";
+import ODataString from "sap/ui/model/odata/type/String";
+import ODataInt, { IntTypeFormatOptions as ODataIntTypeFormatOptions } from "sap/ui/model/odata/type/Int";
+import ODataDecimal, { DecimalTypeFormatOptions as ODataDecimalTypeFormatOptions } from "sap/ui/model/odata/type/Decimal";
+import ODataBoolean from "sap/ui/model/odata/type/Boolean";
 export type AdditionalTablePropertyInfo = {
-    importance?: "High" | "Medium" | "Low";
+    importance?: Priority | keyof typeof Priority;
 };
 
-export type TablePropertyInfoAll = TablePropertyInfo & AdditionalTablePropertyInfo;
+export type NarrowDatatype = 
+|{ dataType: `sap.ui.model.odata.type.String`, 
+    formatOptions?: ConstructorParameters<typeof ODataString>[0],
+    constraints?: ConstructorParameters<typeof ODataString>[1] 
+}
+|{ dataType: `sap.ui.model.odata.type.${"Int16" | "Int32" | "Int64"}`, 
+    formatOptions?: ODataIntTypeFormatOptions,
+    constraints?: ConstructorParameters<typeof ODataInt>[1] 
+}
+|{ dataType: `sap.ui.model.odata.type.Decimal`, 
+    formatOptions?: ODataDecimalTypeFormatOptions,
+    constraints?: ConstructorParameters<typeof ODataDecimal>[1] 
+}
+|{ dataType: `sap.ui.model.odata.type.Boolean`, 
+    formatOptions?: ConstructorParameters<typeof ODataBoolean>[0],
+    constraints?: ConstructorParameters<typeof ODataBoolean>[1] 
+}
+;
+
+export type TablePropertyInfoAll = TablePropertyInfo & NarrowDatatype & AdditionalTablePropertyInfo;
 
 export const createKeyLabelPath = <K extends string>(key: K) => {
     return {
@@ -19,14 +41,7 @@ export const createKeyLabelPath = <K extends string>(key: K) => {
     };
 };
 
-
-
-
-export const extractTablePropertyInfo = (
-    propertyInfo:
-        TablePropertyInfo
-        & FilterBarPropertyInfo
-): TablePropertyInfo => {
+export const extractTablePropertyInfo = (propertyInfo: TablePropertyInfo): TablePropertyInfo => {
     return {
         key: propertyInfo.key,
         label: propertyInfo.label,
@@ -52,11 +67,7 @@ export const extractTablePropertyInfo = (
     }
 }
 
-export const extractFilterBarPropertyInfo = (
-    propertyInfo:
-        TablePropertyInfo
-        & FilterBarPropertyInfo
-): FilterBarPropertyInfo => {
+export const extractFilterBarPropertyInfo = (propertyInfo: FilterBarPropertyInfo): FilterBarPropertyInfo => {
     return {
         key: propertyInfo.key,
         label: propertyInfo.label,
@@ -82,11 +93,13 @@ export const createMdcColumn = (id: string, propertyInfo: TablePropertyInfoAll):
         template: new Text({
             text: {
                 path: propertyInfo.path,
-                type: propertyInfo.dataType
+                type: propertyInfo.dataType,
+                formatOptions: propertyInfo.formatOptions,
+                constraints: propertyInfo.constraints
             }
         }),
         extendedSettings: new MdcResponsiveColumnSettings({
-            importance: propertyInfo.importance || "Medium"
+            importance: propertyInfo.importance || "None"
         })
     });
 };
